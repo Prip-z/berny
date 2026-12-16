@@ -39,8 +39,10 @@ from app.channels.application.SearchChannelUseCase import SearchChannelUseCase
 from app.channels.domain.entity.Channel import Channel, ChannelUpdateData
 from app.channels.domain.entity.ChannelMembers import ChannelMembers, UserRole
 from app.channels.domain.entity.SearchResultItem import SearchResultItem
+from app.messaging.api.dependencies import get_s3_repo
 from app.shared.api.dependencies import get_current_user_payload
-from fastapi import APIRouter, Depends, status
+from app.shared.infrastructure.s3 import S3StorageService
+from fastapi import APIRouter, Depends, File, UploadFile, status
 
 channel_router = APIRouter(prefix="/channels", tags=["Channels"])
 
@@ -200,3 +202,25 @@ async def remove_member_self(
     current_user_id: Annotated[UUID, Depends(get_current_user_payload)],
 ):
     await use_case(channel_id=channel_id, current_user_id=current_user_id)
+
+
+# @channel_router.post("/users/me/avatar")
+# async def upload_attachment(
+#     file: Annotated[UploadFile, File()],
+#     channel_id: UUID,
+#     current_user_id: Annotated[UUID, Depends(get_current_user_payload)],
+#     use_case: Annotated[UpdateChannelUseCase, Depends(get_update_channel_use_case)],
+#     s3: Annotated[S3StorageService, Depends(get_s3_repo)],
+# ):
+#     avatar_url = await s3.upload_file(file, folder="avatars/users")
+#     changes = {
+#         "avatar_url" : avatar_url
+
+#         }
+
+#     updated_channel = use_case(
+#         channel_id=channel_id,
+#         changes=changes,
+#         user_id=current_user_id,
+#     )
+#     return updated_user

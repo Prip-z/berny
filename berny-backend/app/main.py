@@ -82,3 +82,4 @@ async def access_denied(request: Request, exc: AccessDenied):
 @app.exception_handler(ChannelIsNotExist)
 async def channel_is_not_exist(request: Request, exc: ChannelIsNotExist):
     return JSONResponse(status_code=404, content={"detail": str(exc)})
+

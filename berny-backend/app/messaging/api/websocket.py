@@ -11,6 +11,8 @@ from app.messaging.api.dependencies import (
 )
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 
+from app.messaging.domain.Message import Attachment
+
 router = APIRouter(prefix="/ws")
 
 
@@ -37,11 +39,14 @@ async def new_message(
 
             if event.get("type") == "NEW_MESSAGE":
                 payload = event.get("payload", {})
+                raw_attachments = payload.get("attachments", [])
+                attachments = [Attachment(**att) for att in raw_attachments]
                 try:
                     await use_case(
                         sender_id=user_id,
                         channel_id=channel_id,
-                        text=payload.get("text", ""),
+                        text=payload.get("text"),
+                        attachments=attachments,
                     )
                 except Exception:
                     print("ОШИБКА ПРИ СОХРАНЕНИИ:")

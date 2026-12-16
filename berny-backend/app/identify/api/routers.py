@@ -22,8 +22,11 @@ from app.identify.domain.exception import (
     UserAlreadyExistsError,
     UserNotFoundError,
 )
+from app.messaging.api.dependencies import get_s3_repo
+from app.shared.api.dependencies import get_current_user_payload
 from app.shared.domain.security.TokenWrapper import JWTWrapper
-from fastapi import APIRouter, Depends, HTTPException, status
+from app.shared.infrastructure.s3 import S3StorageService
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 
 identify_router = APIRouter(prefix="/identify")
 
@@ -151,3 +154,19 @@ async def delete_user(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User not found",
         )
+
+
+@identify_router.post("/users/me/avatar")
+async def upload_attachment(
+    file: Annotated[UploadFile, File()],
+    current_user_id: Annotated[UUID, Depends(get_current_user_payload)],
+    use_case: Annotated[UserUpdateUseCase, Depends(get_user_update_usecase)],
+    s3: Annotated[S3StorageService, Depends(get_s3_repo)],
+):
+    avatar_url = await s3.upload_file(file, folder="avatars/users")
+
+    updated_user = use_case(
+        user_id=current_user_id,
+        avatar_url=avatar_url,
+    )
+    return updated_user

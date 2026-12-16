@@ -13,12 +13,18 @@ from app.messaging.infrastructure.PostgresChannelAccessValidator import (
 from app.messaging.infrastructure.repositories import ScyllaMessageRepository
 from app.shared.domain.security.TokenWrapper import JWTWrapper
 from app.shared.infrastructure.database import get_db
+from app.shared.infrastructure.s3 import S3StorageService
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 message_broker = MessageBroker()
 scylla_db = ScyllaDatabase()
 connection_manager = ConnectionManager()
+s3 = S3StorageService()
+
+
+def get_s3_repo() -> S3StorageService:
+    return s3
 
 
 def get_scylla_repo() -> ScyllaMessageRepository:

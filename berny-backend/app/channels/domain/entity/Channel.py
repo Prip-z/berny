@@ -15,10 +15,10 @@ class Channel(BaseModel):
     channel_id: UUID = Field(default_factory=uuid4)
     name: str | None = None
     type: ChannelType
-
+    avatar_url: str | None
 
 
 class ChannelUpdateData(BaseModel):
     name: str | None = None
+    avatar_url: str | None = None
     type: ChannelType | None
-    

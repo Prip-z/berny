@@ -18,7 +18,7 @@ class CreateChannelUseCase:
         creator_id: UUID,
     ) -> Channel:
 
-        channel = Channel(name=name, type=channel_type)
+        channel = Channel(name=name, type=channel_type, avatar_url=None)
         created_channel = await self._channel_repo.create_channel(channel)
         if channel_type == "direct":
             raise InvalidChannelType
@@ -156,7 +156,7 @@ class CreateDirectChannelUseCase:
         if existing_channel:
             return existing_channel
 
-        new_channel = Channel(name=None, type=ChannelType.DIRECT)
+        new_channel = Channel(name=None, type=ChannelType.DIRECT, avatar_url=None)
         created_channel = await self._channel_repo.create_channel(new_channel)
 
         await self._channel_repo.add_member(

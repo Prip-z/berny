@@ -16,9 +16,10 @@ class ScyllaMessageRepository:
                 message_id, 
                 sender_id, 
                 text, 
+                attachments,
                 created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
         """)
 
     async def save(self, message: Message) -> None:
@@ -30,6 +31,7 @@ class ScyllaMessageRepository:
                 message.message_id,
                 message.sender_id,
                 message.text,
+                message.attachments,
                 message.created_at,
             ),
         )
@@ -47,7 +49,7 @@ class ScyllaMessageRepository:
 
         if before_id:
             query = """
-                SELECT channel_id, time_bucket, message_id, sender_id, text, created_at
+                SELECT channel_id, time_bucket, message_id, sender_id, text, attachments, created_at
                 FROM messages
                 WHERE channel_id = ? AND time_bucket = ? AND message_id < ?
                 LIMIT ?
@@ -58,7 +60,7 @@ class ScyllaMessageRepository:
             )
         else:
             query = """
-                SELECT channel_id, time_bucket, message_id, sender_id, text, created_at
+                SELECT channel_id, time_bucket, message_id, sender_id, text, attachments, created_at
                 FROM messages
                 WHERE channel_id = ? AND time_bucket = ?
                 LIMIT ?
@@ -75,7 +77,8 @@ class ScyllaMessageRepository:
                     message_id=row.message_id,
                     channel_id=row.channel_id,
                     sender_id=row.sender_id,
-                    text=row.text,                        
+                    text=row.text,
+                    attachments=row.attachments,
                     created_at=row.created_at,
                 )
             )

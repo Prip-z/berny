@@ -21,7 +21,7 @@ export function RegistrationWindow({onSwitchToLogin}: RegistrationWindowProps) {
         e.preventDefault()
         if ((textEmail.trim() === "") || (textPassword.trim() === "") ) return;
         try {
-            const response = await Fetch(`/identify/api/v1/auth/login/registration`, {
+            const response = await Fetch(`/identify/api/v1/auth/registration`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

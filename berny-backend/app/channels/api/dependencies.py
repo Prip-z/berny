@@ -16,6 +16,7 @@ from app.channels.application.CRUDUseCase import (
 from app.channels.application.GetUserChannelsUseCase import GetUserChannelsUseCase
 from app.channels.application.SearchChannelUseCase import SearchChannelUseCase
 from app.channels.infrastructure.repositories.ChannelRepository import ChannelRepository
+from app.shared.infrastructure import s3
 from app.shared.infrastructure.database import get_db
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -102,3 +103,6 @@ def get_remove_member_self_use_case(
     repo: Annotated[ChannelRepository, Depends(get_channel_repository)],
 ) -> RemoveChannelMemberSelfUseCase:
     return RemoveChannelMemberSelfUseCase(repo)
+
+def get_s3_storage():
+    return s3

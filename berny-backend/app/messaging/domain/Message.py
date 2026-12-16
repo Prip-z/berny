@@ -4,13 +4,19 @@ from uuid import UUID
 from pydantic import BaseModel, Field, computed_field, field_serializer
 
 
+class Attachment(BaseModel):
+    url: str
+    file_type: str
+    file_name: str
+
+
 class Message(BaseModel):
     message_id: int
     channel_id: UUID
     sender_id: UUID
-    text: str | None = Field(min_length=1, max_length=3000)
+    text: str | None = Field(default=None, max_length=3000)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    # attachments: list[Attachment] = Field(default_factory=list)
+    attachments: list[Attachment] | None = None
 
     @computed_field
     def time_bucket(self) -> str:

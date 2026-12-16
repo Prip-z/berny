@@ -13,4 +13,5 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(50), unique=True, index=True)
     email: Mapped[str] = mapped_column(unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255))
+    avatar_url: Mapped[str | None]
     last_seen: Mapped[datetime | None] = mapped_column(default=None)

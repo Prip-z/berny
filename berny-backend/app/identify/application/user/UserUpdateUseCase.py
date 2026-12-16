@@ -21,6 +21,7 @@ class UserUpdateUseCase:
         username: str | None = None,
         password: str | None = None,
         email: str | None = None,
+        avatar_url: str | None = None,
         last_seen: datetime | None = None,
     ) -> User | None:
         password_hash = await self._hasher.hash(password) if password else None
@@ -29,6 +30,7 @@ class UserUpdateUseCase:
             email=email,
             password_hash=password_hash,
             username=username,
+            avatar_url=avatar_url,
             last_seen=last_seen,
         )
 

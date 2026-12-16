@@ -15,6 +15,7 @@ from app.identify.infrastructure.repositories.PostgresUserRepository import (
 )
 from app.identify.infrastructure.security.PasswordHasher import BCryptPasswordHasher
 from app.shared.api.dependencies import get_current_user_payload
+from app.shared.infrastructure import s3
 from app.shared.infrastructure.database import get_db
 from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
@@ -73,3 +74,6 @@ def get_current_user(
     use_case: Annotated[UserGetWithIDUseCase, Depends(get_user_with_id_usecase)],
 ):
     return use_case(payload)
+
+def get_s3_storage():
+    return s3

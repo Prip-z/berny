@@ -16,6 +16,12 @@ class Settings(BaseSettings):
     POSTGRES_PORT: int = 5432
     POSTGRES_HOST: str = "localhost"
 
+    S3_ENDPOINT_URL: str = "http://localhost:9000"  
+    S3_ACCESS_KEY: str = "minioadmin"
+    S3_SECRET_KEY: str = "minioadmin"
+    S3_BUCKET_NAME: str = "berny-attachments"
+    S3_REGION_NAME: str = "us-east-1"
+
     CLIENT_ID: str = "YOUR_APP_ID.apps.googleusercontent.com"
 
     SECRET_JWT: str = "mysecretkey"

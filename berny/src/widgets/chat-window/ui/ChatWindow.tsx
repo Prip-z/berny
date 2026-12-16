@@ -6,7 +6,7 @@ import {SendMessageForm} from "@/src/features";
 import { connectSocket, disconnectSocket, socketSubscribe } from "@/src/shared";
 import {ConnectionBanner} from "@/src/features";
 import { TypingIndicator } from "@/src/features";
-import { useChannelsStore } from "@/src/entities";
+import { useChanneelsStore } from "@/src/entities";
 import { Fetch } from "@/src/shared/api/http";
 import { UserProfileButton } from "@/src/features";
 import { UserPresence } from "@/src/entities";

@@ -3,7 +3,7 @@ from uuid import UUID
 from app.messaging.domain.interfaces.IChannelAccessValidator import (
     IChannelAccessValidator,
 )
-from app.messaging.domain.Message import Message
+from app.messaging.domain.Message import Attachment, Message
 from app.messaging.infrastructure.brokers import MessageBroker
 from app.messaging.infrastructure.repositories import ScyllaMessageRepository
 from app.shared.exception import AccessDenied
@@ -21,7 +21,9 @@ class SendMessagingUseCase:
         self.broker = broker
         self.access_validator = access_validator
 
-    async def __call__(self, sender_id: UUID, channel_id: UUID, text: str) -> Message:
+    async def __call__(
+        self, sender_id: UUID, channel_id: UUID, text: str | None = None, attachments: list[Attachment] | None = None
+    ) -> Message:
         has_access = await self.access_validator.can_send_message(
             user_id=sender_id, channel_id=channel_id
         )
@@ -30,7 +32,7 @@ class SendMessagingUseCase:
         message_id = get_snowflake_id()
 
         message = Message(
-            message_id=message_id, channel_id=channel_id, sender_id=sender_id, text=text
+            message_id=message_id, channel_id=channel_id, sender_id=sender_id, text=text, attachments=attachments or [],
         )
 
         await self.repo.save(message)
